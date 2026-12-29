@@ -13,16 +13,17 @@ AC1 原文：一道完整的「企业官网·Visual Coding 网站开发·专家�
 [PASS] [AC1] V03 rubric.md 24 条（Q-01..Q-24） | rows=24 first=Q-01 last=Q-24
 [PASS] [AC1] V04 参考成品 3 文件存在且非空 | index.html=3028B styles.css=1971B app.js=11668B
 [PASS] [AC1] V05 3 张线框 PNG 存在且 ≥5KB | wf_home.png=24074B wf_news.png=21620B wf_jobs.png=55615B
+[PASS] [AC1] V35 文本交付文件纯 LF（无 CR 字节） | 含 CR 文件=[] 共 0 个
 
 AC2 原文：参考成品能在干净环境启动运行，与原始需求逐条对应，达可交付水准。
 判定方式：参考成品能在干净环境启动运行，与原始需求逐条对应，达可交付水准。 —— 把包复制到全新临时目录起 http 服务（python3 标准库），Playwright 真开浏览器：http=200、外网请求 0（只 127.0.0.1）、console 报错 0、375px 无横向滚动（scrollWidth ≤ 375）、可交互 ≤2000ms；再把 brief.md 的 14 条功能点逐条真点一遍：F01 首页四卡、F02 事业部切换、F03 新闻按年筛选、F04 新闻按事业部筛选、F05 排序、F06 分页、F07 新闻空态、F08 岗位搜索回车、F09 岗位按事业部筛选、F10 下线岗位不可投递、F11 表单校验、F12 回执号、F13 URL 同步、F14 焦点顺序。路径一：浏览器 DOM 行数、URL 与 disabled 读数（运行时依据）；路径二：换数据源——用 data.json 独立过滤算出期望值（磁盘依据）再与 DOM 逐项比对。压边界：视口 375px 下界、scrollWidth ≤ 375、可交互 2000ms 上界、年份 2025 恰 5 条按每页 4 条分页、10 位手机号被拒而 11 位通过。反向对照：变异 M01~M05（筛选失效 / 升序改降序 / 每页 4 改 6 / 手机号 11 改 10 位 / 下线岗位进下拉）每处必须让对应 V 变红。逐个：14 条功能点逐条真点并逐对象打印读数。
 复核命令：python tools/verify.py    # 35 条断言，逐条 [ACn] 锚点
 实际输出原文：
 [PASS] [AC2] V06 全新目录 http=200 并渲染首页 | http=200 fresh_dir=yes
-[PASS] [AC2] V07 外网请求数 = 0 | requests=4 hosts=['127.0.0.1:61279'] external=0
+[PASS] [AC2] V07 外网请求数 = 0 | requests=4 hosts=['127.0.0.1:54433'] external=0
 [PASS] [AC2] V08 console 报错数 = 0 | console_errors=0
 [PASS] [AC2] V09 375px 无横向滚动 | scrollWidth=375 <= 375
-[PASS] [AC2] V10 首屏可交互 ≤ 2000 ms | interactive_ms=361
+[PASS] [AC2] V10 首屏可交互 ≤ 2000 ms | interactive_ms=367
 [PASS] [AC2] V24 F14 焦点顺序 Tab 前 5 站 | tab=['skip', 'navHome', 'navDiv', 'navNews', 'navJobs']
 [PASS] [AC2] V11 F01 首页 4 张事业部卡片 | cards=['D1', 'D2', 'D3', 'D4']
 [PASS] [AC2] V12 F02 事业部切换 标题随标签变且 URL 含 div | 标题序列=['职业教育事业部', '国际课程事业部', '在线课堂事业部'] url含div=[True, True, True]
